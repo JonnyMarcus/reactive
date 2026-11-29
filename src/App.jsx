@@ -1,7 +1,7 @@
 import { useState } from "react";
 import Tasks from "./components/task";
 import AddTasks from "./components/AddTasks";
-
+import { v4 } from "uuid";
 function App() {
   const [tasks, setTasks] = useState([
     {
@@ -40,13 +40,23 @@ function App() {
 
     setTasks(newTask);
   }
+
+  function AddTaskSubmit(title, description) {
+    const newTask = {
+      id: tasks.legth + 1,
+      title,
+      description,
+      isCompleted: false,
+    };
+    setTasks([...tasks, newTask]);
+  }
   return (
     <div className="w-screen  h-screen  bg-slate-500 flex justify-center p-6 ">
       <div className="w-125 space-y-4">
         <h1 className="text-3xl text-slate-100 font-bold  text-center">
           Gerenciador de Tarefas
         </h1>
-        <AddTasks />
+        <AddTasks AddTaskSubmit={AddTaskSubmit} />
         <Tasks
           tasks={tasks}
           onTasksClick={onTaskClick}
