@@ -1,29 +1,30 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Tasks from "./components/task";
 import AddTasks from "./components/AddTasks";
 import { v4 } from "uuid";
 function App() {
-  const [tasks, setTasks] = useState([
-    {
-      id: 1,
-      title: "titulo da tarefa",
-      description: "descrição da tarefa",
-      isCompleted: false,
-    },
-    {
-      id: 2,
-      title: "titulo da tarefa",
-      description: "descrição da tarefa",
-      isCompleted: false,
-    },
-    {
-      id: 3,
-      title: "titulo da tarefa",
-      description: "descrição da tarefa",
-      isCompleted: false,
-    },
-  ]);
+  const [tasks, setTasks] = useState(
+    JSON.parse(localStorage.getItem("tasks")) || [],
+  );
 
+  useEffect(() => {
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+  }, [tasks]);
+
+  useEffect(() => {
+    const fecthTasks = async () => {
+      const response = await fetch(
+        "https://jsonplaceholder.typicode.com/todos?_limit=5",
+        {
+          method: "GET",
+        },
+      );
+      const data = await response.json();
+
+      setTasks(data);
+    };
+    fecthTasks();
+  }, []);
   function onTaskClick(taskId) {
     const newTasks = tasks.map((task) => {
       if (task.id === taskId) {
@@ -43,7 +44,7 @@ function App() {
 
   function AddTaskSubmit(title, description) {
     const newTask = {
-      id: tasks.legth + 1,
+      id: v4(),
       title,
       description,
       isCompleted: false,

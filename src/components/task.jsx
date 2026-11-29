@@ -1,6 +1,17 @@
 import { ChevronRightIcon, TrashIcon } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import Button from "./Button";
 
 function Tasks({ tasks, onTasksClick, onDeleteTaskClick }) {
+  const navigate = useNavigate();
+  function onSeeDetailsClick(tasks) {
+    const query = new URLSearchParams();
+
+    query.set("title", tasks.title);
+    query.set("description", tasks.description);
+
+    navigate(`/task?${query.toString()}`);
+  }
   return (
     <ul className="space-y-4 p-6 bg-slate-200 rounded-md shadow">
       {tasks.map((tasks) => (
@@ -13,15 +24,12 @@ function Tasks({ tasks, onTasksClick, onDeleteTaskClick }) {
           >
             {tasks.title}
           </button>
-          <button className="bg-slate-400 text-white p-2 rounded-md  hover:bg-slate-600 hover:scale-105 transition-all duration-200 cursor-pointer">
+          <Button onClick={() => onSeeDetailsClick(tasks)}>
             <ChevronRightIcon />
-          </button>
-          <button
-            onClick={() => onDeleteTaskClick(tasks.id)}
-            className="bg-slate-400 text-white p-2 rounded-md  hover:bg-slate-600 hover:scale-105 transition-all duration-200 cursor-pointer"
-          >
+          </Button>
+          <Button onClick={() => onDeleteTaskClick(tasks.id)}>
             <TrashIcon />
-          </button>
+          </Button>
         </li>
       ))}
     </ul>
