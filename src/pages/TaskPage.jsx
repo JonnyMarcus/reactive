@@ -1,31 +1,78 @@
-import { ChevronLeft } from "lucide-react";
+import { CheckCircle2, ChevronLeft, Clock } from "lucide-react";
 import { useNavigate, useSearchParams } from "react-router-dom";
+import Button from "../components/Button";
+import Card from "../components/Card";
+import PageContainer from "../components/PageContainer";
 
 function TaskPage() {
   const [searchParams] = useSearchParams();
-  const title = searchParams.get("title");
-  const description = searchParams.get("description");
+  const title = searchParams.get("title") || "Tarefa sem título";
+  const description = searchParams.get("description") || "Sem descrição.";
+  const isCompleted = searchParams.get("isCompleted") === "true";
   const navigate = useNavigate();
+
+  function handleBack() {
+    if (window.history.length > 1) {
+      navigate(-1);
+    } else {
+      navigate("/");
+    }
+  }
+
   return (
-    <div className="w-screen  h-screen  bg-slate-500 flex justify-center p-6 ">
-      <div className="w-125 space-y-4">
-        <div className="flex justify-center relative mb-6">
-          <button
-            onClick={() => navigate(-1)}
-            className=" absolute left-0 top-0  bg-slate-400 text-white p-2 rounded-md  hover:bg-slate-600 hover:scale-105 transition-all duration-200 cursor-pointer"
-          >
-            <ChevronLeft />
-          </button>
-          <h1 className="text-3xl text-slate-100 font-bold  text-center">
-            Detalhes da Tarefa
-          </h1>
-        </div>
-        <div className="bg-slate-200 p-4 rounded-md">
-          <h2 className="text-xl text-slate-600 font-bold">{title}</h2>
-          <p className="text-slate-600">{description}</p>
-        </div>
+    <PageContainer className="space-y-6">
+      <div className="relative flex items-center justify-center">
+        <Button
+          variant="glass"
+          aria-label="Voltar"
+          onClick={handleBack}
+          className="absolute left-0"
+        >
+          <ChevronLeft className="h-5 w-5" />
+        </Button>
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white text-center">
+          Detalhes da Tarefa
+        </h1>
       </div>
-    </div>
+
+      <Card className="p-6 space-y-4">
+        <div className="flex items-start justify-between gap-3">
+          <h2 className="text-xl font-bold text-slate-800 leading-snug">
+            {title}
+          </h2>
+          <span
+            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${
+              isCompleted
+                ? "bg-emerald-100 text-emerald-700"
+                : "bg-amber-100 text-amber-700"
+            }`}
+          >
+            {isCompleted ? (
+              <>
+                <CheckCircle2 className="h-3.5 w-3.5" />
+                Concluída
+              </>
+            ) : (
+              <>
+                <Clock className="h-3.5 w-3.5" />
+                Pendente
+              </>
+            )}
+          </span>
+        </div>
+
+        <div className="h-px bg-slate-200/80" />
+
+        <div className="space-y-1">
+          <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+            Descrição
+          </p>
+          <p className="text-sm leading-relaxed text-slate-600">
+            {description}
+          </p>
+        </div>
+      </Card>
+    </PageContainer>
   );
 }
 

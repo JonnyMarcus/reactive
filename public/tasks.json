@@ -1,0 +1,32 @@
+[
+  {
+    "id": "task-1",
+    "title": "Estudar React",
+    "description": "Revisar os hooks useState e useEffect, além da passagem de props entre componentes.",
+    "isCompleted": false
+  },
+  {
+    "id": "task-2",
+    "title": "Configurar rotas da aplicação",
+    "description": "Validar a navegação entre a página inicial e a página de detalhes da tarefa com React Router.",
+    "isCompleted": true
+  },
+  {
+    "id": "task-3",
+    "title": "Praticar Tailwind CSS",
+    "description": "Ajustar espaçamentos, estados de hover e responsividade nos cards e formulários.",
+    "isCompleted": false
+  },
+  {
+    "id": "task-4",
+    "title": "Persistir tarefas no navegador",
+    "description": "Garantir que tarefas criadas, concluídas ou excluídas fiquem salvas no localStorage.",
+    "isCompleted": false
+  },
+  {
+    "id": "task-5",
+    "title": "Testar fluxo completo do app",
+    "description": "Adicionar uma nova tarefa, visualizar seus detalhes, marcar como concluída e remover da lista.",
+    "isCompleted": false
+  }
+]
