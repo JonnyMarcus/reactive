@@ -20,15 +20,11 @@ Aplicação front-end para gerenciamento de tarefas desenvolvida com **React**, 
 
 ### Tela Inicial
 
-<!-- Substitua o caminho abaixo pelo print da tela principal -->
-
-![Tela principal do Gerenciador de Tarefas](docs/screenshots/home.png)
+![Tela principal do Gerenciador de Tarefas](docs/screenshots/tela_principal.png)
 
 ### Detalhes da Tarefa
 
-<!-- Substitua o caminho abaixo pelo print da página /task -->
-
-![Página de detalhes da tarefa](docs/screenshots/task-details.png)
+![Página de detalhes da tarefa](docs/screenshots/tela_detalhes.png)
 
 ---
 
